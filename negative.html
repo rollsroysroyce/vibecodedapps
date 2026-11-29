@@ -344,7 +344,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
     <aside id="apLeft">
       <div class="appad" style="padding-bottom:0"><div class="seg" id="apLeftTabs"><button data-v="tpl" aria-pressed="true">Templates</button><button data-v="gar" aria-pressed="false">Garment</button></div></div>
       <div id="apPaneTpl" class="appad"><p class="note" style="margin:0 0 8px">Original streetwear starting points. Pick one, then edit every word.</p><div class="tgrid" id="apTemplates"></div></div>
-      <div id="apPaneGar" class="appad" style="display:none"><div id="apGarment"></div></div>
+      <div id="apPaneGar" class="appad" style="display:none"><div id="apGarment"></div><div id="apBlanks"></div></div>
     </aside>
     <div id="apCenter">
       <div class="apbar">
@@ -3224,6 +3224,43 @@ function paOf(side) {
   return GARMENTS[P.garment].pa[side];
 }
 /* draw a garment and its design in garment units (1000 x 1000) */
+/* simulate ink on the photographed fabric: the design takes on the folds, light and texture of the photo */
+let smCache = { key: '', v: null };
+function shadingMap(side, pa, k) {
+  const c = P.custom[side]; const el = imageFor({ img: c.img }); if (!el) return null;
+  const key = [c.img, Math.round(pa.x), Math.round(pa.y), Math.round(pa.w), k].join(':'); if (smCache.key === key) return smCache.v;
+  const W = 320, H = 384; const cnv = document.createElement('canvas'); cnv.width = W; cnv.height = H; const x = cnv.getContext('2d', { willReadFrequently: true });
+  const s = Math.min(1000/el.width, 1000/el.height), ox = (1000 - el.width*s)/2, oy = (1000 - el.height*s)/2;
+  x.drawImage(el, (pa.x - ox)/s, (pa.y - oy)/s, pa.w/s, pa.w*1.2/s, 0, 0, W, H);
+  const d = x.getImageData(0, 0, W, H).data; const L = new Float32Array(W*H);
+  for (let i = 0; i < W*H; i++) L[i] = (0.2126*d[i*4] + 0.7152*d[i*4+1] + 0.0722*d[i*4+2])/255 + 0.004;
+  /* light blur so sensor and JPEG noise don't speckle the print */
+  const B = new Float32Array(W*H);
+  for (let y = 0; y < H; y++) for (let xx = 0; xx < W; xx++) { let m = 0, n = 0; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const X = Math.min(W-1, Math.max(0, xx+dx)), Y = Math.min(H-1, Math.max(0, y+dy)); m += L[Y*W+X]; n++; } B[y*W+xx] = m/n; }
+  const centre = []; for (let y = Math.floor(H*0.2); y < H*0.8; y += 2) for (let xx = Math.floor(W*0.2); xx < W*0.8; xx += 2) centre.push(B[y*W+xx]);
+  centre.sort((p, q) => p - q); const med = Math.max(centre[Math.floor(centre.length/2)] || 0.1, 0.006);
+  const sh = new ImageData(W, H), li = new ImageData(W, H);
+  for (let i = 0; i < W*H; i++) {
+    const r = clamp(1 + (B[i]/med - 1)*k, 0.25, 2.2);
+    const dv = Math.round(Math.min(1, r)*255), lv = Math.round(clamp((r - 1)*0.45, 0, 1)*255);
+    sh.data[i*4] = sh.data[i*4+1] = sh.data[i*4+2] = dv; sh.data[i*4+3] = 255;
+    li.data[i*4] = li.data[i*4+1] = li.data[i*4+2] = lv; li.data[i*4+3] = 255;
+  }
+  const mk = img => { const c2 = document.createElement('canvas'); c2.width = W; c2.height = H; c2.getContext('2d').putImageData(img, 0, 0); return c2; };
+  smCache = { key, v: { shadow: mk(sh), light: mk(li) } }; return smCache.v;
+}
+function printedDesign(side, pa, px) {
+  const c = P.custom[side]; const W = Math.max(60, Math.min(2600, Math.round(pa.w*px))), H = Math.round(W*1.2);
+  const D = document.createElement('canvas'); D.width = W; D.height = H; const d = D.getContext('2d');
+  d.save(); d.scale(W/1000, W/1000); renderLayers(d, P.sides[side].layers); d.restore();
+  const k = c.flat ? 0 : (c.tex ?? 75)/100; if (k <= 0) return D;
+  const sm = shadingMap(side, pa, k); if (!sm) return D;
+  const A = document.createElement('canvas'); A.width = W; A.height = H; A.getContext('2d').drawImage(D, 0, 0);
+  d.globalCompositeOperation = 'multiply'; d.drawImage(sm.shadow, 0, 0, W, H);
+  d.globalCompositeOperation = 'screen'; d.drawImage(sm.light, 0, 0, W, H);
+  d.globalCompositeOperation = 'destination-in'; d.drawImage(A, 0, 0);
+  return D;
+}
 function drawGarment(ctx, side, opts = {}) {
   const ls = P.sides[side].layers, pa = paOf(side), k = pa.w/1000;
   let body = null;
@@ -3248,11 +3285,15 @@ function drawGarment(ctx, side, opts = {}) {
     ctx.restore();
   }
   /* the design */
-  ctx.save(); if (body) ctx.clip(body);
-  ctx.translate(pa.x, pa.y); ctx.scale(k, k);
-  if (P.garment === 'custom' && P.custom[side] && P.custom[side].blend) ctx.globalCompositeOperation = 'multiply';
-  renderLayers(ctx, ls);
-  ctx.restore();
+  if (P.garment === 'custom' && P.custom[side]) {
+    const D = printedDesign(side, pa, opts.px || 1);
+    ctx.save(); ctx.globalAlpha = P.custom[side].flat ? 1 : 0.97; ctx.drawImage(D, pa.x, pa.y, pa.w, pa.w*1.2); ctx.restore();
+  } else {
+    ctx.save(); if (body) ctx.clip(body);
+    ctx.translate(pa.x, pa.y); ctx.scale(k, k);
+    renderLayers(ctx, ls);
+    ctx.restore();
+  }
   /* fabric shading over garment and print so the design follows the folds */
   if (body) {
     ctx.save(); ctx.clip(body);
@@ -3280,7 +3321,7 @@ function draw() {
   ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0, 0, cv.width, cv.height);
   const box = Math.min(cv.width, cv.height)*0.94, gs = box/1000, ox = (cv.width - box)/2, oy = (cv.height - box)/2;
   VIEW = { gs, ox, oy, dpr };
-  ctx.save(); ctx.translate(ox, oy); ctx.scale(gs, gs); drawGarment(ctx, P.side); ctx.restore();
+  ctx.save(); ctx.translate(ox, oy); ctx.scale(gs, gs); drawGarment(ctx, P.side, { px: gs }); ctx.restore();
   const pa = paOf(P.side), k = pa.w/1000;
   const toS = (dx, dy) => [ox + (pa.x + dx*k)*gs, oy + (pa.y + dy*k)*gs];
   if (P.showPA || paEdit) {
@@ -3367,6 +3408,7 @@ function push() {
 function save() {
   if (!store.set('negative.apparel.v1', P)) toast('Couldn\'t save the design in this browser: it may be out of space.', 5000);
   const used = new Set(); for (const sd of ['front','back']) { for (const L of P.sides[sd].layers) if (L.img) used.add(L.img); if (P.custom[sd]) used.add(P.custom[sd].img); }
+  for (const bk of (typeof blanks !== 'undefined' ? blanks : [])) { used.add(bk.front.img); if (bk.back) used.add(bk.back.img); }
   for (const k of Object.keys(images)) if (!used.has(k)) delete images[k];
   if (!store.set('negative.apparel.imgs', images)) toast('Your images are too large to keep for next time in this browser. Export before closing.', 6000);
 }
@@ -3393,13 +3435,22 @@ function renderGarmentPanel() {
   if (P.garment === 'custom') {
     const c = P.custom[P.side];
     const w = document.createElement('div'); w.className = 'row'; w.style.margin = '6px 0';
-    w.innerHTML = `<button class="btn small" aria-pressed="${paEdit}">${paEdit ? 'Done placing' : 'Set print area'}</button><button class="btn small">Replace photo</button><label class="chk" style="margin:0"><input type="checkbox" ${c && c.blend ? 'checked' : ''}> Blend with fabric</label>`;
-    w.children[0].onclick = () => { paEdit = !paEdit; renderGarmentPanel(); draw(); };
+    const other = P.custom[P.side === 'front' ? 'back' : 'front'];
+    w.innerHTML = `<button class="btn small" aria-pressed="${paEdit}">${paEdit ? 'Done placing' : 'Set print area'}</button><button class="btn small">${c ? 'Replace photo' : 'Add photo'}</button>${!c && other ? `<button class="btn small">Use the ${P.side === 'front' ? 'back' : 'front'} photo</button>` : ''}`;
+    w.children[0].onclick = () => { if (!c) { toast('Add a photo for this side first.'); return; } paEdit = !paEdit; renderGarmentPanel(); draw(); };
     w.children[1].onclick = () => $('#apBlankIn').click();
-    w.querySelector('input').onchange = e => { if (P.custom[P.side]) { P.custom[P.side].blend = e.target.checked; push(); draw(); } };
+    if (w.children[2]) w.children[2].onclick = () => { P.custom[P.side] = { img: other.img, pa: { x: Math.min(other.pa.x + 300, 1000 - other.pa.w), y: other.pa.y, w: other.pa.w }, tex: other.tex ?? 75 }; paEdit = true; push(); refreshAll(); toast('Drag the orange box onto the other figure or view, then click Done placing.', 4500); };
     box.appendChild(w);
-    if (!c) { const p = document.createElement('p'); p.className = 'note'; p.textContent = `No ${P.side} photo yet. Click Replace photo to add one.`; box.appendChild(p); }
-    else { const p = document.createElement('p'); p.className = 'note'; p.textContent = 'Use Set print area, then drag the box onto the chest and drag its corner to size it. Blend with fabric suits light garments.'; box.appendChild(p); }
+    if (c) {
+      const sg = document.createElement('div'); sg.className = 'seg'; sg.style.margin = '6px 0 2px';
+      sg.innerHTML = `<button aria-pressed="${!c.flat}">Realistic print</button><button aria-pressed="${!!c.flat}">Flat</button>`;
+      sg.children[0].onclick = () => { c.flat = false; push(); refreshAll(); }; sg.children[1].onclick = () => { c.flat = true; push(); refreshAll(); };
+      box.appendChild(sg);
+      if (!c.flat) { if (c.tex === undefined) c.tex = 75; box.appendChild(prow(document.createElement('div'), 'Fabric texture', rng(c, 'tex', 0, 100, 1, v => v + '%'))); box.lastChild.querySelector('input').addEventListener('input', () => { smCache.key = ''; }); }
+      const p = document.createElement('p'); p.className = 'note';
+      p.textContent = 'Realistic print reads the folds, light and texture from your photo, so the design looks printed on any colour, black included. Use Set print area to place and size the box on the chest.';
+      box.appendChild(p);
+    } else { const p = document.createElement('p'); p.className = 'note'; p.textContent = `No ${P.side} photo yet.${other ? ' If one photo shows both sides, use the other side\'s photo and place the box on the second view.' : ''}`; box.appendChild(p); }
   } else {
     const t = document.createElement('div'); t.className = 'sub'; t.textContent = 'Colour'; box.appendChild(t);
     const sw = document.createElement('div'); sw.className = 'swatches';
@@ -3409,6 +3460,7 @@ function renderGarmentPanel() {
     box.appendChild(sw);
   }
   const pa = document.createElement('label'); pa.className = 'chk'; pa.innerHTML = `<input type="checkbox" ${P.showPA ? 'checked' : ''}> Show print area`;
+  setTimeout(renderBlanks, 0);
   pa.querySelector('input').onchange = e => { P.showPA = e.target.checked; push(); draw(); }; box.appendChild(pa);
 }
 function renderTemplates() {
@@ -3507,6 +3559,34 @@ function renderProps() {
 
 /* ---------- adding things ---------- */
 function addLayer(L) { layers().push(L); sel = layers().length - 1; push(); renderProps(); draw(); }
+/* ---------- my blanks library ---------- */
+let blanks = store.get('negative.apparel.blanks', []);
+function renderBlanks() {
+  const box = $('#apBlanks'); if (!box) return; box.innerHTML = '';
+  const h = document.createElement('div'); h.className = 'lhead'; h.style.marginTop = '14px'; h.innerHTML = '<h3>My blanks</h3><span class="muted" style="font-size:12px">Your own realistic photos</span>'; box.appendChild(h);
+  const grid = document.createElement('div'); grid.className = 'tgrid';
+  blanks.forEach((bk, i) => {
+    const b = document.createElement('div'); b.className = 'tpl'; b.style.position = 'relative';
+    b.innerHTML = `<button style="border:0;padding:0;background:none;width:100%;cursor:pointer"><img alt="" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;display:block;outline:1px solid var(--line)"></button><span></span><button class="ldel" style="opacity:1;position:absolute;top:4px;right:4px;background:var(--surface)" title="Remove blank" aria-label="Remove ${escapeHtml(bk.name)}">${svg('trash', 14)}</button>`;
+    b.querySelector('img').src = images[bk.front.img] || ''; b.querySelector('span').textContent = bk.name + (bk.back ? '' : ' (front only)');
+    b.querySelector('button').onclick = () => { P.garment = 'custom'; P.custom = { front: clone(bk.front), back: bk.back ? clone(bk.back) : null }; paEdit = false; smCache.key = ''; push(); refreshAll(); toast(`Using ${bk.name}.`); };
+    b.querySelector('.ldel').onclick = () => { blanks.splice(i, 1); store.set('negative.apparel.blanks', blanks); save(); renderBlanks(); };
+    grid.appendChild(b);
+  });
+  box.appendChild(grid);
+  const row = document.createElement('div'); row.className = 'row'; row.style.marginTop = '8px';
+  row.innerHTML = `<button class="btn small">Add blank photo</button>${P.garment === 'custom' && P.custom.front ? '<button class="btn small">Save current as blank</button>' : ''}`;
+  row.children[0].onclick = () => { P.side = 'front'; $('#apBlankIn').click(); };
+  if (row.children[1]) row.children[1].onclick = () => {
+    const f = document.createElement('div'); f.className = 'saveform on'; f.style.marginTop = '6px'; f.innerHTML = '<input placeholder="Blank name, e.g. Heavyweight black tee" maxlength="40"><button class="btn small primary">Save</button>';
+    const go = () => { const n = f.querySelector('input').value.trim() || 'My blank'; blanks.push({ id: uid(), name: n, front: clone(P.custom.front), back: P.custom.back ? clone(P.custom.back) : null });
+      if (!store.set('negative.apparel.blanks', blanks)) toast('Couldn\'t save the blank: this browser is out of space.'); save(); renderBlanks(); toast(`Saved ${n} to My blanks.`); };
+    f.querySelector('button').onclick = go; f.querySelector('input').onkeydown = e => { if (e.key === 'Enter') go(); };
+    box.appendChild(f); f.querySelector('input').focus();
+  };
+  box.appendChild(row);
+  if (!blanks.length) { const p = document.createElement('p'); p.className = 'note'; p.textContent = 'Add photos of real blank garments (your own shots, your supplier\'s blanks or AI-generated models you have the rights to). Save them here to reuse with any design.'; box.appendChild(p); }
+}
 const lightInk = () => P.garment === 'custom' ? '#141414' : (lumHex(P.color) < 0.45 ? '#ffffff' : '#141414');
 $('#apAddText').onclick = () => { addLayer(T({ text: 'YOUR TEXT', color: lightInk(), y: 520 })); setTimeout(() => { const t = $('#apText'); if (t) { t.focus(); t.select(); } }, 30); };
 $('#apAddShape').onchange = e => { const v = e.target.value; e.target.value = ''; if (!v) return; addLayer(S({ shape: v, color: lightInk(), w: ['line'].includes(v) ? 400 : ['barcode','badge'].includes(v) ? 260 : v === 'orbit' ? 600 : 160, h: v === 'line' ? 5 : v === 'barcode' ? 64 : v === 'badge' ? 80 : v === 'orbit' ? 260 : 160, fill: v === 'ring' ? false : true })); };
@@ -3524,7 +3604,7 @@ async function addImageFile(file) {
 $('#apAddImage').onclick = () => $('#apImgIn').click();
 $('#apImgIn').addEventListener('change', e => { const f = [...e.target.files]; e.target.value = ''; f.forEach(addImageFile); });
 $('#apBlankIn').addEventListener('change', async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return;
-  try { const r = await readImage(f, 2400); const id = uid(); images[id] = r.src; P.custom[P.side] = { img: id, pa: (P.custom[P.side] && P.custom[P.side].pa) || { x:330, y:250, w:340 }, blend: true }; P.garment = 'custom'; paEdit = true; push(); refreshAll();
+  try { const r = await readImage(f, 2000); const id = uid(); images[id] = r.src; P.custom[P.side] = { img: id, pa: (P.custom[P.side] && P.custom[P.side].pa) || { x:330, y:250, w:340 }, tex: 75 }; smCache.key = ''; P.garment = 'custom'; paEdit = true; push(); refreshAll();
     toast('Drag the orange box onto the chest and size it with its corner, then click Done placing.', 5000); } catch (err) { toast(`Couldn't use that photo: ${err.message}.`); } });
 $('#apFromPhoto').onclick = async () => {
   if (!IMG) { toast('Open and edit a photo in Photo mode first.'); return; }
@@ -3560,7 +3640,7 @@ $('#apExportForm').addEventListener('submit', async e => {
       } else {
         const bg = $('#apMockBg').value; const S2 = 2000; const c = document.createElement('canvas'); c.width = S2; c.height = S2; const x = c.getContext('2d');
         if (bg !== 'none') { x.fillStyle = bg; x.fillRect(0, 0, S2, S2); } x.translate(S2*0.03, S2*0.03); x.scale(S2*0.94/1000, S2*0.94/1000);
-        const keep = P.side; P.side = side; drawGarment(x, side); P.side = keep;
+        const keep = P.side; P.side = side; drawGarment(x, side, { px: S2*0.94/1000 }); P.side = keep;
         const png = bg === 'none'; blob = await new Promise(r => c.toBlob(r, png ? 'image/png' : 'image/jpeg', 0.93)); name = `${base}${both ? '-' + side : ''}-mockup.${png ? 'png' : 'jpg'}`;
       }
       $('#apExProg').textContent = 'Saving'; const how = await saveFile(name, blob); if (how === 'declined') break; n++;
