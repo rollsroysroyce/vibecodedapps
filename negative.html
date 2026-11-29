@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Bebas+Neue&family=Bowlby+One&family=Bungee&family=Cinzel:wght@700&family=Monoton&family=Oswald:wght@700&family=Pacifico&family=Permanent+Marker&family=Playfair+Display:ital,wght@0,700;1,700&family=Rubik+Dirt&family=Rubik+Mono+One&family=Shrikhand&family=Space+Grotesk:wght@400;700&family=Syne:wght@800&family=Unbounded:wght@800&family=Yellowtail&display=swap" rel="stylesheet">
 <style>
 :root{
   --surface:#e3e3e1; --surface2:#d8d8d6; --line:#c2c2c0; --text:#1d1d1d; --muted:#5f6061;
@@ -56,7 +57,8 @@ button{cursor:pointer}
 .leye:hover{color:var(--text)}
 .licon{width:28px;height:28px;border-radius:5px;background:var(--surface2);display:grid;place-items:center;color:var(--text);flex:none}
 .layer:hover .licon,.layer.sel .licon{background:var(--surface)}
-.lname{flex:1;min-width:0;text-align:left;background:none;border:0;padding:2px;display:flex;flex-direction:column;gap:1px}
+.lname{flex:1;min-width:0;text-align:left;background:none;border:0;padding:2px;display:flex;flex-direction:column;gap:1px;overflow:hidden}
+.lname b,.lname small{max-width:100%;display:block}
 .lname b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lname small{color:var(--muted);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .layer.muted .lname b{color:var(--muted);font-weight:400}
@@ -188,6 +190,47 @@ canvas.wheel{width:150px;height:150px;display:block;margin:4px auto 8px;touch-ac
 .saveform input{flex:1;min-width:0;height:28px;border-radius:6px;border:1px solid var(--line);background:var(--surface2);padding:0 8px}
 .note{font-size:12px;color:var(--muted);line-height:1.45}
 
+.modeSeg{margin:0 0 0 4px}
+.modeSeg button{height:26px;padding:0 12px;flex:none}
+#apparel{display:none}
+#app[data-mode="apparel"] #left,#app[data-mode="apparel"] #toolrail,#app[data-mode="apparel"] #stage,#app[data-mode="apparel"] #right,#app[data-mode="apparel"] #mtabs,#app[data-mode="apparel"] .fileinfo,#app[data-mode="apparel"] .tools{display:none}
+#app[data-mode="apparel"] #apparel{display:grid}
+#app[data-mode="apparel"] .bar::after{content:"";flex:1}
+#apparel{grid-row:2/-1;grid-column:1/-1;grid-template-columns:268px minmax(0,1fr) 300px;min-height:0}
+#apLeft,#apRight{overflow-y:auto;min-height:0;overscroll-behavior:contain}
+#apLeft{border-right:1px solid var(--line)} #apRight{border-left:1px solid var(--line)}
+.appad{padding:10px 12px}
+#apCenter{display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--stage)}
+.apbar{display:flex;gap:4px;align-items:center;padding:6px 8px;border-bottom:1px solid var(--line);background:var(--surface);flex-wrap:wrap}
+.apbar select{height:30px;border-radius:6px;border:1px solid var(--line);background:var(--surface2);padding:0 6px}
+#apWrap{flex:1;position:relative;min-height:0}
+#apCanvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.gtiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.gtile{border:1px solid var(--line);border-radius:8px;background:var(--surface2);padding:6px 2px 5px;font-size:11.5px;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--muted)}
+.gtile[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+.gtile span{color:var(--text)}
+.swatches{display:flex;flex-wrap:wrap;gap:7px;margin:4px 0}
+.sw{width:26px;height:26px;border-radius:50%;border:1px solid rgba(128,128,128,.5);cursor:pointer;padding:0}
+.sw[aria-pressed="true"]{outline:2px solid var(--accent);outline-offset:2px}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tpl{border:0;padding:0;background:none;text-align:left;cursor:pointer}
+.tpl canvas{width:100%;aspect-ratio:5/6;border-radius:6px;display:block;outline:1px solid var(--line)}
+.tpl:hover canvas{outline:2px solid var(--accent)}
+.tpl span{font-size:12px;color:var(--muted);display:block;padding:3px 2px}
+.prow{display:grid;grid-template-columns:92px 1fr;align-items:center;gap:8px;min-height:30px}
+.prow>label{color:var(--muted);font-size:12.5px}
+.prng{display:grid;grid-template-columns:1fr 46px;gap:6px;align-items:center}
+.prng span{font-size:12px;text-align:right;color:var(--muted)}
+.pcol{width:44px;height:26px;border:1px solid var(--line);border-radius:5px;padding:0;background:none}
+.psel{height:30px;border-radius:6px;border:1px solid var(--line);background:var(--surface2);padding:0 6px;width:100%}
+.ptext{width:100%;border-radius:6px;border:1px solid var(--line);background:var(--surface2);padding:7px 8px;resize:vertical;margin-bottom:6px;font:inherit}
+#apLayers{border:1px solid var(--line);border-radius:8px;padding:3px;max-height:240px;overflow-y:auto;margin-bottom:10px}
+@media (max-width: 900px){
+  #app[data-mode="apparel"] #apparel{display:flex;flex-direction:column;overflow-y:auto}
+  #apCenter{height:60vh;flex:none;order:-1}
+  #apLeft,#apRight{border:0;overflow:visible;flex:none}
+  .modeSeg button{padding:0 8px}
+}
 .toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--text);color:var(--surface);
   padding:9px 14px;border-radius:8px;max-width:min(560px,92vw);font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}
 .toast.on{opacity:1}
@@ -237,6 +280,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="1.5" y="3" width="15" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="4.5" y="6" width="9" height="6" fill="currentColor" opacity=".85"/><path d="M1.5 6h1.5M1.5 9h1.5M1.5 12h1.5M15 6h1.5M15 9h1.5M15 12h1.5" stroke="currentColor" stroke-width="1"/></svg>
       <span class="brand-name">Negative</span>
     </div>
+    <div class="seg modeSeg" id="modeSeg" role="group" aria-label="Mode"><button data-v="photo" aria-pressed="true">Photo</button><button data-v="apparel" aria-pressed="false">Apparel</button></div>
     <div class="fileinfo"><span id="fname" class="muted">No photo open</span><span id="exif"></span></div>
     <div class="tools">
       <button class="btn" id="btnOpen">Open photo</button>
@@ -296,6 +340,26 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
     <div class="beforetag" id="beforetag">Before</div>
   </main>
 
+  <section id="apparel" aria-label="Apparel design">
+    <aside id="apLeft">
+      <div class="appad" style="padding-bottom:0"><div class="seg" id="apLeftTabs"><button data-v="tpl" aria-pressed="true">Templates</button><button data-v="gar" aria-pressed="false">Garment</button></div></div>
+      <div id="apPaneTpl" class="appad"><p class="note" style="margin:0 0 8px">Original streetwear starting points. Pick one, then edit every word.</p><div class="tgrid" id="apTemplates"></div></div>
+      <div id="apPaneGar" class="appad" style="display:none"><div id="apGarment"></div></div>
+    </aside>
+    <div id="apCenter">
+      <div class="apbar">
+        <button class="btn small" id="apUndo" disabled>Undo</button><button class="btn small" id="apRedo" disabled>Redo</button><span class="sep"></span>
+        <button class="btn small" id="apAddText">Add text</button><select id="apAddShape" aria-label="Add shape"></select><button class="btn small" id="apAddImage">Add image</button><button class="btn small" id="apFromPhoto">Photo from editor</button>
+        <span style="flex:1"></span><button class="btn small" id="apNew">Clear side</button><button class="btn primary" id="apExport">Export</button>
+      </div>
+      <div id="apWrap"><canvas id="apCanvas" aria-label="Garment design canvas"></canvas></div>
+    </div>
+    <aside id="apRight">
+      <div class="appad"><div class="lhead"><h3>Layers</h3><span class="muted" style="font-size:12px">Top layer first</span></div><div id="apLayers"></div>
+      <div class="lhead"><h3>Edit</h3></div><div id="apProps"></div></div>
+    </aside>
+  </section>
+
   <nav id="mtabs"><button id="tabPresets" aria-pressed="false">Looks</button><button id="tabAdjust" aria-pressed="true">Adjust</button></nav>
 
   <aside id="right" aria-label="Adjustments">
@@ -308,6 +372,25 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
     <div id="panels"></div>
   </aside>
 </div>
+
+<dialog id="apExportDlg">
+  <form method="dialog" class="dlg" id="apExportForm">
+    <h2>Export design</h2>
+    <div class="field">
+      <label class="opt"><input type="radio" name="apk" value="print" checked><span><b>Print file</b><small>Transparent PNG of just the design, for a printer or print-on-demand shop.</small></span></label>
+      <label class="opt"><input type="radio" name="apk" value="mock"><span><b>Mockup</b><small>The design on the garment, for your shop, Instagram or a client.</small></span></label>
+    </div>
+    <div class="field" id="apPrintOpts"><div class="lbl">Print size</div>
+      <select id="apPrintSize"><option value="4500">4500 × 5400 px (15 × 18 in at 300 dpi, standard print-on-demand)</option><option value="3600">3600 × 4320 px (12 × 14.4 in at 300 dpi)</option><option value="2400">2400 × 2880 px (8 × 9.6 in at 300 dpi)</option><option value="1500">1500 × 1800 px (chest logo)</option></select></div>
+    <div class="field" id="apMockOpts" style="display:none"><div class="lbl">Background</div>
+      <select id="apMockBg"><option value="#e9e9e6">Studio grey</option><option value="#ffffff">White</option><option value="#141414">Black</option><option value="none">Transparent (PNG)</option></select></div>
+    <label class="chk"><input type="checkbox" id="apBoth"> Export front and back</label>
+    <div class="field"><div class="lbl">File name</div><input type="text" id="apExName"></div>
+    <div class="dlgfoot"><span id="apExProg" style="font-size:12px;color:var(--muted)"></span><div class="row"><button class="btn" value="cancel" id="apExCancel">Cancel</button><button class="btn primary" id="apExGo" value="default">Export</button></div></div>
+  </form>
+</dialog>
+<input type="file" id="apImgIn" hidden multiple accept="image/*,.png,.jpg,.jpeg,.webp,.svg">
+<input type="file" id="apBlankIn" hidden accept="image/*,.png,.jpg,.jpeg,.webp">
 
 <dialog id="exportDlg">
   <form method="dialog" class="dlg" id="exportForm">
@@ -1739,6 +1822,7 @@ document.addEventListener('dragleave', e => { if (!e.relatedTarget) $('#stage').
 document.addEventListener('drop', e => {
   e.preventDefault(); $('#stage').classList.remove('drag');
   const files = [...(e.dataTransfer && e.dataTransfer.files || [])]; if (!files.length) return;
+  if ($('#app').dataset.mode === 'apparel') { AP.drop(files); return; }
   const onStage = !!e.target.closest('#stage');
   const xmps = files.filter(f => /\.xmp$/i.test(f.name));
   const dngPresets = onStage ? [] : files.filter(f => /\.dng$/i.test(f.name));
@@ -2940,6 +3024,595 @@ $('#leftTabs').addEventListener('click', e => {
 });
 buildLookGrid();
 
+
+/* ================= apparel design mode ================= */
+const AP = (() => {
+const FONTS = ['Anton','Archivo Black','Bebas Neue','Oswald','Bowlby One','Bungee','Rubik Mono One','Unbounded','Syne','Space Grotesk','Cinzel','Playfair Display','Shrikhand','Monoton','Permanent Marker','Rubik Dirt','Pacifico','Yellowtail','Instrument Sans'];
+const FONT_W = { 'Oswald':700, 'Unbounded':800, 'Syne':800, 'Space Grotesk':700, 'Cinzel':700, 'Playfair Display':700, 'Instrument Sans':600 };
+const COLOURS = [['#141414','Black'],['#f5f5f3','White'],['#b9b9b7','Heather grey'],['#3a3a3c','Charcoal'],['#1d2840','Navy'],['#1f3a2c','Forest'],['#555b3a','Olive'],['#d8c7a6','Sand'],['#efe8d8','Cream'],['#5a1f2a','Maroon'],['#a9c4dc','Sky'],['#c9b6d9','Lilac']];
+/* garment silhouettes in a 1000 x 1000 box; n = neckline depth */
+const NECK = { front: 1, back: 0.28 };
+const GARMENTS = {
+  tee: { name:'T-shirt', n:105,
+    body: n => `M 350 70 Q 500 ${70+n} 650 70 L 830 140 Q 900 170 960 330 L 820 400 L 770 300 L 770 940 Q 500 965 230 940 L 230 300 L 180 400 L 40 330 Q 100 170 170 140 Z`,
+    lines: n => [[`M 350 70 Q 500 ${70+n} 650 70`, 14, .22], [`M 340 66 Q 500 ${82+n} 660 66`, 3, .25], ['M 233 300 Q 245 345 236 390', 3, .14], ['M 767 300 Q 755 345 764 390', 3, .14], ['M 60 352 L 192 410', 3, .14], ['M 940 352 L 808 410', 3, .14], ['M 232 912 Q 500 938 768 912', 3, .14]],
+    pa: { front:{x:325,y:215,w:350}, back:{x:315,y:150,w:370} } },
+  oversized: { name:'Oversized tee', n:100,
+    body: n => `M 340 70 Q 500 ${70+n} 660 70 L 870 150 Q 942 190 985 385 L 830 430 L 800 335 L 810 960 Q 500 985 190 960 L 200 335 L 170 430 L 15 385 Q 58 190 130 150 Z`,
+    lines: n => [[`M 340 70 Q 500 ${70+n} 660 70`, 16, .22], [`M 330 66 Q 500 ${84+n} 670 66`, 3, .25], ['M 205 335 Q 215 380 205 420', 3, .12], ['M 795 335 Q 785 380 795 420', 3, .12], ['M 35 405 L 180 448', 3, .14], ['M 965 405 L 820 448', 3, .14], ['M 192 930 Q 500 955 808 930', 3, .14]],
+    pa: { front:{x:310,y:230,w:380}, back:{x:300,y:160,w:400} } },
+  longsleeve: { name:'Long sleeve', n:100,
+    body: n => `M 350 70 Q 500 ${70+n} 650 70 L 820 135 Q 882 160 905 300 L 985 900 L 880 922 L 790 420 L 775 940 Q 500 965 225 940 L 210 420 L 120 922 L 15 900 L 95 300 Q 118 160 180 135 Z`,
+    lines: n => [[`M 350 70 Q 500 ${70+n} 650 70`, 14, .22], [`M 340 66 Q 500 ${82+n} 660 66`, 3, .25], ['M 27 850 L 127 872', 3, .18], ['M 973 850 L 873 872', 3, .18], ['M 212 420 Q 220 360 228 300', 3, .1], ['M 788 420 Q 780 360 772 300', 3, .1], ['M 227 912 Q 500 938 773 912', 3, .14]],
+    pa: { front:{x:325,y:215,w:350}, back:{x:315,y:150,w:370} } },
+  hoodie: { name:'Hoodie', n:120, hood:true,
+    body: n => `M 330 125 Q 500 ${125+n} 670 125 L 835 180 Q 893 207 912 340 L 990 905 L 885 925 L 795 455 L 795 905 L 805 962 Q 500 990 195 962 L 205 905 L 205 455 L 115 925 L 10 905 L 88 340 Q 107 207 165 180 Z`,
+    lines: n => [[`M 330 125 Q 500 ${125+n} 670 125`, 18, .2], ['M 22 862 L 122 882', 3, .18], ['M 978 862 L 878 882', 3, .18], ['M 205 905 Q 500 932 795 905', 4, .18]],
+    pa: { front:{x:335,y:270,w:330}, back:{x:310,y:350,w:380} } },
+  crewneck: { name:'Crewneck', n:70,
+    body: n => `M 350 70 Q 500 ${70+n} 650 70 L 820 135 Q 882 160 905 300 L 985 900 L 880 922 L 790 420 L 775 940 Q 500 965 225 940 L 210 420 L 120 922 L 15 900 L 95 300 Q 118 160 180 135 Z`,
+    lines: n => [[`M 350 70 Q 500 ${70+n} 650 70`, 26, .2], [`M 336 64 Q 500 ${90+n} 664 64`, 3, .25], ['M 27 850 L 127 872', 3, .18], ['M 973 850 L 873 872', 3, .18], ['M 225 895 Q 500 922 775 895', 4, .18]],
+    pa: { front:{x:325,y:205,w:350}, back:{x:315,y:150,w:370} } },
+  tank: { name:'Tank top', n:110,
+    body: n => `M 360 60 Q 500 ${60+n*1.4} 640 60 L 700 60 Q 705 230 790 300 L 790 950 Q 500 975 210 950 L 210 300 Q 295 230 300 60 Z`,
+    lines: n => [[`M 360 60 Q 500 ${60+n*1.4} 640 60`, 10, .2], ['M 700 62 Q 705 230 788 300', 10, .16], ['M 300 62 Q 295 230 212 300', 10, .16], ['M 212 925 Q 500 950 788 925', 3, .14]],
+    pa: { front:{x:345,y:250,w:310}, back:{x:340,y:200,w:320} } }
+};
+const SHAPES = [['star5','Star'],['sparkle','Sparkle'],['circle','Circle'],['ring','Ring'],['rect','Rectangle'],['line','Line'],['badge','Badge'],['barcode','Barcode'],['flag','Checkered flag'],['orbit','Orbit line'],['sunset','Sunset circle']];
+
+/* ---------- project state ---------- */
+let P = null, sel = -1, images = store.get('negative.apparel.imgs', {}), imgCache = {}, hist = [], hIdx = -1, paEdit = false;
+const uid = () => Math.random().toString(36).slice(2, 9);
+function blankProject() { return { garment:'tee', color:'#141414', side:'front', sides:{ front:{ layers:[] }, back:{ layers:[] } }, custom:{ front:null, back:null }, showPA:true }; }
+const layers = () => P.sides[P.side].layers;
+function T(o) { return Object.assign({ id: uid(), type:'text', text:'TEXT', font:'Archivo Black', weight:400, size:90, color:'#ffffff', x:500, y:600, rot:0, s:1, spacing:0, lh:1.05, align:'center', upper:false, italic:false, fill:true, strokeW:0, strokeColor:'#000000', arc:0, opacity:1, visible:true, locked:false }, o, { weight: o.weight || FONT_W[o.font || 'Archivo Black'] || 400 }); }
+function S(o) { return Object.assign({ id: uid(), type:'shape', shape:'star5', w:120, h:120, color:'#ffffff', fill:true, strokeW:8, x:500, y:600, rot:0, s:1, opacity:1, visible:true, locked:false, flipX:false }, o); }
+
+/* ---------- templates (original designs) ---------- */
+const TEMPLATES = [
+  { name:'Collective', shirt:'#1f3a2c', layers: () => [
+    S({ shape:'orbit', x:500, y:400, w:780, h:330, color:'#f2efe6', strokeW:7, rot:-6 }),
+    T({ text:'NORTH SIDE\nCOLLECTIVE', font:'Archivo Black', size:104, color:'#f2efe6', arc:22, lh:0.95, y:470 }),
+    S({ shape:'sparkle', x:330, y:690, w:62, h:62, color:'#f2efe6' }), S({ shape:'sparkle', x:670, y:690, w:62, h:62, color:'#f2efe6' }),
+    T({ text:'EST. 2026   ORIGINAL GOODS', font:'Space Grotesk', size:30, spacing:160, color:'#f2efe6', y:620 }),
+    S({ shape:'barcode', x:500, y:760, w:230, h:56, color:'#f2efe6' }),
+    T({ text:'MOTION IS OUR LANGUAGE', font:'Space Grotesk', size:40, spacing:70, color:'#f2efe6', y:880 }) ] },
+  { name:'Night racers', shirt:'#f5f5f3', layers: () => [
+    S({ shape:'flag', x:405, y:410, w:250, h:250, color:'#141414', rot:-14 }),
+    S({ shape:'flag', x:595, y:410, w:250, h:250, color:'#141414', rot:14, flipX:true }),
+    S({ shape:'star5', x:500, y:270, w:60, h:60, color:'#141414' }),
+    T({ text:'NIGHT RACERS', font:'Archivo Black', size:106, italic:true, color:'#141414', y:690 }),
+    T({ text:'RUN THE CITY.', font:'Space Grotesk', size:44, italic:true, color:'#141414', y:785 }) ] },
+  { name:'Weekend dept.', shirt:'#141414', layers: () => [
+    T({ text:'FUNCTION OVER HYPE', font:'Space Grotesk', size:34, spacing:120, arc:70, color:'#ffffff', y:300 }),
+    T({ text:'Weekend', font:'Yellowtail', size:230, color:'#d7ff3a', rot:-6, y:470, strokeW:6, strokeColor:'#141414' }),
+    T({ text:'Athletics Dept.', font:'Archivo Black', size:92, color:'#ffffff', y:630 }),
+    T({ text:'BUILT FOR EARLY MORNINGS\nAND LATE NIGHTS', font:'Space Grotesk', size:28, spacing:90, lh:1.3, color:'#ffffff', y:740 }),
+    S({ shape:'sparkle', x:200, y:740, w:70, h:70, color:'#ffffff' }), S({ shape:'sparkle', x:800, y:740, w:70, h:70, color:'#ffffff' }) ] },
+  { name:'Recharge', shirt:'#141414', layers: () => [
+    S({ shape:'ring', x:280, y:380, w:80, h:80, color:'#f2f2f2', strokeW:6 }), S({ shape:'star5', x:720, y:380, w:70, h:70, color:'#f2f2f2', fill:false, strokeW:6 }),
+    T({ text:'RECHARGE', font:'Permanent Marker', size:200, color:'#f2f2f2', rot:-4, y:560 }),
+    T({ text:'STAY SHARP\nSTAY KIND\nKEEP MOVING', font:'Space Grotesk', size:26, spacing:60, lh:1.3, align:'left', color:'#f2f2f2', x:330, y:700 }),
+    S({ shape:'barcode', x:680, y:700, w:240, h:60, color:'#f2f2f2' }),
+    T({ text:'ORIGINAL SERIES 01', font:'Space Grotesk', size:26, spacing:200, color:'#f2f2f2', y:830 }) ] },
+  { name:'Forever young', shirt:'#efe8d8', layers: () => [
+    S({ shape:'badge', x:500, y:320, w:230, h:72, color:'#e0802a' }),
+    T({ text:'EST. 2026', font:'Space Grotesk', size:36, color:'#efe8d8', y:322 }),
+    T({ text:'TIMELESS ENERGY', font:'Archivo Black', size:56, arc:26, color:'#e0802a', y:440 }),
+    T({ text:'FOREVER', font:'Bowlby One', size:168, color:'#e0802a', strokeW:6, strokeColor:'#a24f17', y:570 }),
+    T({ text:'Young', font:'Pacifico', size:130, color:'#e0802a', rot:-6, y:715 }),
+    T({ text:'MADE FOR THE ONES WHO\nKEEP SHOWING UP', font:'Space Grotesk', size:26, spacing:70, lh:1.35, color:'#a24f17', y:850 }) ] },
+  { name:'Good vibes', shirt:'#141414', layers: () => [
+    T({ text:'GOOD\nVIBES\nONLY', font:'Shrikhand', size:190, lh:0.84, color:'#f6f1e7', rot:-4, y:560 }),
+    T({ text:'NO BAD DAYS CLUB', font:'Space Grotesk', size:30, spacing:220, color:'#f6f1e7', y:930 }) ] },
+  { name:'Offline (back)', shirt:'#f5f5f3', side:'back', layers: () => [0,1,2,3,4,5].map(i => T({ text:'OFFLINE', font:'Anton', size:210, spacing:10, color:'#141414', y:150 + i*180, fill: i % 2 === 0, strokeW: i % 2 ? 4 : 0, strokeColor:'#141414' })) },
+  { name:'Stay wild', shirt:'#d8c7a6', layers: () => [
+    S({ shape:'sunset', x:500, y:470, w:470, h:470, color:'#d4552e' }),
+    T({ text:'STAY WILD', font:'Bungee', size:118, color:'#1d2840', y:810 }),
+    T({ text:'COASTAL CLUB   2026', font:'Space Grotesk', size:30, spacing:180, color:'#1d2840', y:900 }) ] },
+  { name:'Studio chest logo', shirt:'#1d2840', layers: () => [
+    T({ text:'studio.', font:'Syne', size:110, color:'#f5f5f3', x:740, y:170 }),
+    T({ text:'INDEPENDENT GOODS', font:'Space Grotesk', size:22, spacing:200, color:'#f5f5f3', x:740, y:235 }) ] },
+  { name:'Maison', shirt:'#efe8d8', layers: () => [
+    S({ shape:'line', x:500, y:380, w:420, h:4, color:'#2a2a2a' }),
+    T({ text:'MAISON\nNOVA', font:'Cinzel', size:140, lh:1.0, spacing:60, color:'#2a2a2a', y:540 }),
+    S({ shape:'line', x:500, y:700, w:420, h:4, color:'#2a2a2a' }),
+    T({ text:'ATELIER   MMXXVI', font:'Space Grotesk', size:30, spacing:260, color:'#2a2a2a', y:760 }) ] }
+];
+
+/* ---------- drawing ---------- */
+const mctx = document.createElement('canvas').getContext('2d');
+const fontStr = L => `${L.italic ? 'italic ' : ''}${L.weight || 400} ${L.size}px "${L.font}", sans-serif`;
+const textLines = L => (L.upper ? (L.text || '').toUpperCase() : (L.text || '')).split('\n');
+function textMetrics(ctx, L) {
+  ctx.font = fontStr(L); const sp = (L.spacing || 0)*L.size/1000; const lines = textLines(L); const lh = L.size*(L.lh || 1.05);
+  const cws = lines.map(line => [...line].map(ch => ctx.measureText(ch).width));
+  const widths = cws.map(c => Math.max(0, c.reduce((a, b) => a + b + sp, 0) - (c.length ? sp : 0)));
+  const W = Math.max(10, ...widths), H = lh*lines.length; const arc = (L.arc || 0)*Math.PI/180;
+  let sag = 0; if (Math.abs(arc) > 0.01) { const R = W/Math.abs(arc); sag = R*(1 - Math.cos(Math.min(Math.abs(arc)/2, Math.PI/2))); }
+  return { lines, cws, widths, W, H, lh, sp, arc, sag };
+}
+function boxOf(L) {
+  if (L.type === 'text') { const m = textMetrics(mctx, L); const pad = (L.strokeW || 0)*2; return { w: m.W + pad, h: m.H + m.sag + pad, oy: m.arc > 0 ? m.sag/2 : -m.sag/2 }; }
+  return { w: L.w, h: L.h, oy: 0 };
+}
+function paintChar(ctx, L, ch, x, y, rot) {
+  ctx.save(); ctx.translate(x, y); if (rot) ctx.rotate(rot);
+  if (L.strokeW > 0) { ctx.strokeStyle = L.strokeColor; ctx.lineWidth = L.fill === false ? L.strokeW : L.strokeW*2; ctx.strokeText(ch, 0, 0); }
+  if (L.fill !== false) { ctx.fillStyle = L.color; ctx.fillText(ch, 0, 0); }
+  ctx.restore();
+}
+function drawText(ctx, L) {
+  const m = textMetrics(ctx, L);
+  ctx.textBaseline = 'middle'; ctx.textAlign = 'center'; ctx.lineJoin = 'round'; ctx.miterLimit = 2;
+  m.lines.forEach((line, li) => {
+    const y = -m.H/2 + m.lh*(li + 0.5); const w = m.widths[li]; const chars = [...line], cw = m.cws[li];
+    if (Math.abs(m.arc) < 0.01) {
+      let x = L.align === 'left' ? -m.W/2 : L.align === 'right' ? m.W/2 - w : -w/2;
+      chars.forEach((ch, i) => { paintChar(ctx, L, ch, x + cw[i]/2, y, 0); x += cw[i] + m.sp; });
+    } else {
+      const R = m.W/Math.abs(m.arc); let s = -w/2;
+      chars.forEach((ch, i) => { const th = (s + cw[i]/2)/R; const dy = R - R*Math.cos(th);
+        paintChar(ctx, L, ch, R*Math.sin(th), y + (m.arc > 0 ? dy : -dy) - (m.arc > 0 ? m.sag/2 : -m.sag/2), m.arc > 0 ? th : -th); s += cw[i] + m.sp; });
+    }
+  });
+}
+function star(ctx, n, ro, ri) { ctx.beginPath(); for (let i = 0; i < n*2; i++) { const r = i % 2 ? ri : ro, a = -Math.PI/2 + i*Math.PI/n; ctx[i ? 'lineTo' : 'moveTo'](Math.cos(a)*r, Math.sin(a)*r); } ctx.closePath(); }
+const BARS = [3,1,2,1,1,3,1,2,2,1,1,1,3,2,1,2,1,1,2,3,1,1,2,1,3,1,1,2,1,2,2,1,3,1];
+function drawShape(ctx, L) {
+  const w = L.w, h = L.h; ctx.fillStyle = L.color; ctx.strokeStyle = L.color; ctx.lineWidth = L.strokeW || 6; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  const fos = () => L.fill === false ? ctx.stroke() : ctx.fill();
+  switch (L.shape) {
+    case 'rect': ctx.beginPath(); ctx.rect(-w/2, -h/2, w, h); fos(); break;
+    case 'badge': ctx.beginPath(); ctx.roundRect(-w/2, -h/2, w, h, h/2); fos(); break;
+    case 'circle': ctx.beginPath(); ctx.ellipse(0, 0, w/2, h/2, 0, 0, Math.PI*2); fos(); break;
+    case 'ring': ctx.beginPath(); ctx.ellipse(0, 0, w/2 - ctx.lineWidth/2, h/2 - ctx.lineWidth/2, 0, 0, Math.PI*2); ctx.stroke(); break;
+    case 'line': ctx.fillRect(-w/2, -h/2, w, h); break;
+    case 'star5': ctx.save(); ctx.scale(1, h/w); star(ctx, 5, w/2, w/2*0.45); ctx.restore(); fos(); break;
+    case 'sparkle': ctx.beginPath(); ctx.moveTo(0, -h/2); ctx.quadraticCurveTo(w*0.06, -h*0.06, w/2, 0); ctx.quadraticCurveTo(w*0.06, h*0.06, 0, h/2); ctx.quadraticCurveTo(-w*0.06, h*0.06, -w/2, 0); ctx.quadraticCurveTo(-w*0.06, -h*0.06, 0, -h/2); ctx.fill(); break;
+    case 'barcode': { const tot = BARS.reduce((a, b) => a + b, 0) + BARS.length*0.8; const u = w/tot; let x = -w/2; BARS.forEach((b, i) => { if (i % 2 === 0) ctx.fillRect(x, -h/2, b*u, h); x += b*u + 0.8*u; }); break; }
+    case 'orbit': ctx.beginPath(); ctx.ellipse(0, 0, w/2, h/2, 0, Math.PI*1.06, Math.PI*1.94); ctx.stroke(); ctx.beginPath(); ctx.arc(Math.cos(Math.PI*1.94)*w/2, Math.sin(Math.PI*1.94)*h/2, ctx.lineWidth*1.6, 0, Math.PI*2); ctx.fill(); break;
+    case 'flag': {
+      const px = -w/2, pw = w*0.05; ctx.fillRect(px, -h/2, pw, h);
+      const cols = 5, rows = 4, fx0 = px + pw, fw = w - pw, fh = h*0.58, fy0 = -h/2;
+      const wave = u => Math.sin(u*Math.PI*1.6)*h*0.05;
+      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+        const u0 = c/cols, u1 = (c+1)/cols, y0 = fy0 + r*fh/rows, y1 = y0 + fh/rows;
+        ctx.beginPath(); ctx.moveTo(fx0 + u0*fw, y0 + wave(u0)); ctx.lineTo(fx0 + u1*fw, y0 + wave(u1)); ctx.lineTo(fx0 + u1*fw, y1 + wave(u1)); ctx.lineTo(fx0 + u0*fw, y1 + wave(u0)); ctx.closePath();
+        if ((r + c) % 2 === 0) ctx.fill(); }
+      ctx.lineWidth = Math.max(2, w*0.012); ctx.beginPath(); ctx.moveTo(fx0, fy0 + wave(0));
+      for (let i = 1; i <= 20; i++) { const u = i/20; ctx.lineTo(fx0 + u*fw, fy0 + wave(u)); }
+      for (let i = 20; i >= 0; i--) { const u = i/20; ctx.lineTo(fx0 + u*fw, fy0 + fh + wave(u)); } ctx.closePath(); ctx.stroke(); break; }
+    case 'sunset': { ctx.save(); ctx.beginPath(); ctx.ellipse(0, 0, w/2, h/2, 0, 0, Math.PI*2); ctx.clip();
+      let y = -h/2; ctx.fillRect(-w/2, y, w, h*0.5); y += h*0.5;
+      for (let i = 0; i < 7; i++) { y += h*0.014*(1 + i*0.9); const t = h*0.06*(1 - i*0.1); ctx.fillRect(-w/2, y, w, t); y += t; }
+      ctx.restore(); break; }
+  }
+}
+function imageFor(L) {
+  const key = L.img + ':' + (L.knock || 0);
+  if (imgCache[key]) return imgCache[key].ready ? imgCache[key].el : null;
+  const src = images[L.img]; if (!src) return null;
+  const rec = imgCache[key] = { ready: false, el: null };
+  const im = new Image(); im.onload = () => {
+    if (L.knock > 0) { const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight; const x = c.getContext('2d'); x.drawImage(im, 0, 0);
+      const d = x.getImageData(0, 0, c.width, c.height); const t = 255 - L.knock*1.2;
+      for (let i = 0; i < d.data.length; i += 4) { const mn = Math.min(d.data[i], d.data[i+1], d.data[i+2]); if (mn > t) d.data[i+3] = Math.round(d.data[i+3]*Math.max(0, 1 - (mn - t)/Math.max(8, 255 - t))); }
+      x.putImageData(d, 0, 0); rec.el = c; } else rec.el = im;
+    rec.ready = true; draw(); };
+  im.src = src; return null;
+}
+function renderLayers(ctx, ls) {
+  for (const L of ls) {
+    if (!L.visible) continue;
+    ctx.save(); ctx.translate(L.x, L.y); ctx.rotate((L.rot || 0)*Math.PI/180); ctx.scale((L.s || 1)*(L.flipX ? -1 : 1), L.s || 1); ctx.globalAlpha = L.opacity ?? 1;
+    if (L.type === 'text') drawText(ctx, L); else if (L.type === 'shape') drawShape(ctx, L);
+    else if (L.type === 'image') { const el = imageFor(L); if (el) ctx.drawImage(el, -L.w/2, -L.h/2, L.w, L.h); }
+    ctx.restore();
+  }
+}
+let noise = null;
+function noisePattern(ctx) {
+  if (!noise) { const c = document.createElement('canvas'); c.width = c.height = 160; const x = c.getContext('2d'); const d = x.createImageData(160, 160);
+    for (let i = 0; i < d.data.length; i += 4) { const v = 128 + (Math.random() - 0.5)*70; d.data[i] = d.data[i+1] = d.data[i+2] = v; d.data[i+3] = 255; } x.putImageData(d, 0, 0); noise = c; }
+  return ctx.createPattern(noise, 'repeat');
+}
+const lumHex = h => { const n = parseInt(h.slice(1), 16); return (0.2126*((n >> 16) & 255) + 0.7152*((n >> 8) & 255) + 0.0722*(n & 255))/255; };
+function shadeHex(h, f) { const n = parseInt(h.slice(1), 16); const c = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map(v => Math.round(clamp(v*f, 0, 255))); return `rgb(${c.join(',')})`; }
+function paOf(side) {
+  if (P.garment === 'custom') return (P.custom[side] && P.custom[side].pa) || { x:330, y:260, w:340 };
+  return GARMENTS[P.garment].pa[side];
+}
+/* draw a garment and its design in garment units (1000 x 1000) */
+function drawGarment(ctx, side, opts = {}) {
+  const ls = P.sides[side].layers, pa = paOf(side), k = pa.w/1000;
+  let body = null;
+  if (P.garment === 'custom') {
+    const c = P.custom[side]; const el = c && imageFor({ img: c.img });
+    if (el) { const s = Math.min(1000/el.width, 1000/el.height); const w = el.width*s, h = el.height*s; ctx.drawImage(el, (1000 - w)/2, (1000 - h)/2, w, h); }
+    else { ctx.fillStyle = 'rgba(0,0,0,.06)'; ctx.fillRect(0, 0, 1000, 1000); }
+  } else {
+    const G = GARMENTS[P.garment]; const n = G.n*NECK[side]; const col = P.color; const dark = lumHex(col) < 0.35;
+    body = new Path2D(G.body(n));
+    if (G.hood && side === 'front') { const hood = new Path2D('M 300 200 Q 270 40 500 22 Q 730 40 700 200 Q 600 130 500 128 Q 400 130 300 200 Z'); ctx.fillStyle = shadeHex(col, 0.82); ctx.fill(hood); }
+    ctx.fillStyle = col; ctx.fill(body);
+    ctx.save(); ctx.clip(body);
+    if (G.hood && side === 'front') { ctx.fillStyle = shadeHex(col, 0.62); ctx.fill(new Path2D('M 365 128 Q 500 80 635 128 Q 610 238 500 256 Q 390 238 365 128 Z')); }
+    for (const [d, w, a] of G.lines(n)) { ctx.strokeStyle = dark ? `rgba(255,255,255,${a*0.35})` : `rgba(0,0,0,${a})`; ctx.lineWidth = w; ctx.stroke(new Path2D(d)); }
+    if (G.hood && side === 'front') {
+      ctx.strokeStyle = dark ? 'rgba(255,255,255,.18)' : 'rgba(0,0,0,.2)'; ctx.lineWidth = 3;
+      ctx.stroke(new Path2D('M 320 690 L 680 690 L 730 870 Q 500 886 270 870 Z'));
+      ctx.lineWidth = 7; ctx.strokeStyle = shadeHex(col, dark ? 1.9 : 0.75); ctx.stroke(new Path2D('M 455 240 Q 450 330 446 420 M 545 240 Q 550 330 554 420'));
+    }
+    if (G.hood && side === 'back') { const hb = new Path2D('M 330 125 Q 500 100 670 125 Q 705 260 640 345 Q 500 385 360 345 Q 295 260 330 125 Z'); ctx.fillStyle = shadeHex(col, 0.9); ctx.fill(hb); ctx.strokeStyle = dark ? 'rgba(255,255,255,.12)' : 'rgba(0,0,0,.16)'; ctx.lineWidth = 3; ctx.stroke(hb); ctx.stroke(new Path2D('M 500 108 L 500 372')); }
+    ctx.restore();
+  }
+  /* the design */
+  ctx.save(); if (body) ctx.clip(body);
+  ctx.translate(pa.x, pa.y); ctx.scale(k, k);
+  if (P.garment === 'custom' && P.custom[side] && P.custom[side].blend) ctx.globalCompositeOperation = 'multiply';
+  renderLayers(ctx, ls);
+  ctx.restore();
+  /* fabric shading over garment and print so the design follows the folds */
+  if (body) {
+    ctx.save(); ctx.clip(body);
+    const g1 = ctx.createLinearGradient(0, 0, 1000, 0); g1.addColorStop(0, 'rgba(0,0,0,.22)'); g1.addColorStop(0.2, 'rgba(0,0,0,0)'); g1.addColorStop(0.8, 'rgba(0,0,0,0)'); g1.addColorStop(1, 'rgba(0,0,0,.22)');
+    ctx.fillStyle = g1; ctx.fillRect(0, 0, 1000, 1000);
+    const g2 = ctx.createLinearGradient(0, 0, 0, 1000); g2.addColorStop(0, 'rgba(0,0,0,.06)'); g2.addColorStop(0.5, 'rgba(0,0,0,0)'); g2.addColorStop(1, 'rgba(0,0,0,.12)');
+    ctx.fillStyle = g2; ctx.fillRect(0, 0, 1000, 1000);
+    ctx.strokeStyle = `rgba(0,0,0,${lumHex(P.color) < 0.35 ? .07 : .028})`; ctx.lineWidth = 34; ctx.lineCap = 'round';
+    ctx.stroke(new Path2D('M 300 420 Q 340 600 300 860 M 700 430 Q 660 620 705 870'));
+    ctx.globalCompositeOperation = 'screen'; const g3 = ctx.createRadialGradient(500, 380, 20, 500, 380, 420); g3.addColorStop(0, 'rgba(255,255,255,.10)'); g3.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = g3; ctx.fillRect(0, 0, 1000, 1000);
+    ctx.globalCompositeOperation = 'overlay'; ctx.globalAlpha = 0.07; ctx.fillStyle = noisePattern(ctx); ctx.fillRect(0, 0, 1000, 1000);
+    ctx.restore();
+    ctx.strokeStyle = lumHex(P.color) < 0.35 ? 'rgba(255,255,255,.08)' : 'rgba(0,0,0,.22)'; ctx.lineWidth = 2; ctx.stroke(body);
+  }
+}
+
+/* ---------- interactive canvas ---------- */
+const cv = $('#apCanvas'); const ctx = cv.getContext('2d');
+let VIEW = null;
+function draw() {
+  if (!P || $('#app').dataset.mode !== 'apparel') return;
+  const r = cv.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+  cv.width = Math.max(1, Math.round(r.width*dpr)); cv.height = Math.max(1, Math.round(r.height*dpr));
+  ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0, 0, cv.width, cv.height);
+  const box = Math.min(cv.width, cv.height)*0.94, gs = box/1000, ox = (cv.width - box)/2, oy = (cv.height - box)/2;
+  VIEW = { gs, ox, oy, dpr };
+  ctx.save(); ctx.translate(ox, oy); ctx.scale(gs, gs); drawGarment(ctx, P.side); ctx.restore();
+  const pa = paOf(P.side), k = pa.w/1000;
+  const toS = (dx, dy) => [ox + (pa.x + dx*k)*gs, oy + (pa.y + dy*k)*gs];
+  if (P.showPA || paEdit) {
+    const [x0, y0] = toS(0, 0), [x1, y1] = toS(1000, 1200);
+    ctx.save(); ctx.setLineDash([6*dpr, 5*dpr]); ctx.strokeStyle = paEdit ? '#efa743' : 'rgba(128,128,128,.8)'; ctx.lineWidth = dpr*(paEdit ? 2 : 1); ctx.strokeRect(x0, y0, x1 - x0, y1 - y0);
+    if (paEdit) { ctx.setLineDash([]); ctx.fillStyle = '#efa743'; ctx.fillRect(x1 - 6*dpr, y1 - 6*dpr, 12*dpr, 12*dpr); }
+    ctx.restore();
+  }
+  if (guide) { ctx.save(); ctx.strokeStyle = '#e0533f'; ctx.lineWidth = dpr; const [gx] = toS(500, 0); const [, gy0] = toS(0, 0), [, gy1] = toS(0, 1200); ctx.beginPath(); ctx.moveTo(gx, gy0); ctx.lineTo(gx, gy1); ctx.stroke(); ctx.restore(); }
+  const L = layers()[sel];
+  if (L && L.visible) {
+    const c = corners(L).map(([a, b]) => toS(a, b));
+    ctx.save(); ctx.strokeStyle = L.locked ? 'rgba(128,128,128,.9)' : '#3d8bff'; ctx.lineWidth = 1.5*dpr; ctx.beginPath(); c.forEach((p, i) => ctx[i ? 'lineTo' : 'moveTo'](...p)); ctx.closePath(); ctx.stroke();
+    if (!L.locked) {
+      const top = [(c[0][0] + c[1][0])/2, (c[0][1] + c[1][1])/2]; const rh = rotHandle(L).map((v, i) => v); const rs = toS(...rh);
+      ctx.beginPath(); ctx.moveTo(...top); ctx.lineTo(...rs); ctx.stroke();
+      ctx.fillStyle = '#fff'; for (const p of c) { ctx.fillRect(p[0] - 5*dpr, p[1] - 5*dpr, 10*dpr, 10*dpr); ctx.strokeRect(p[0] - 5*dpr, p[1] - 5*dpr, 10*dpr, 10*dpr); }
+      ctx.beginPath(); ctx.arc(rs[0], rs[1], 6*dpr, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+    }
+    ctx.restore();
+  }
+}
+function corners(L) {
+  const b = boxOf(L), s = L.s || 1, a = (L.rot || 0)*Math.PI/180, ca = Math.cos(a), sa = Math.sin(a);
+  return [[-b.w/2, -b.h/2 + b.oy], [b.w/2, -b.h/2 + b.oy], [b.w/2, b.h/2 + b.oy], [-b.w/2, b.h/2 + b.oy]].map(([x, y]) => [L.x + (x*ca - y*sa)*s, L.y + (x*sa + y*ca)*s]);
+}
+function rotHandle(L) { const b = boxOf(L), s = L.s || 1, a = (L.rot || 0)*Math.PI/180; const d = (b.h/2 - b.oy)*s + 60; return [L.x + Math.sin(a)*d, L.y - Math.cos(a)*d]; }
+function screenToDesign(e) {
+  const r = cv.getBoundingClientRect(); const sx = (e.clientX - r.left)*VIEW.dpr, sy = (e.clientY - r.top)*VIEW.dpr;
+  const gx = (sx - VIEW.ox)/VIEW.gs, gy = (sy - VIEW.oy)/VIEW.gs; const pa = paOf(P.side), k = pa.w/1000;
+  return { dx: (gx - pa.x)/k, dy: (gy - pa.y)/k, gx, gy, k };
+}
+function hitLayer(dx, dy) {
+  const ls = layers();
+  for (let i = ls.length - 1; i >= 0; i--) { const L = ls[i]; if (!L.visible) continue;
+    const b = boxOf(L), s = L.s || 1, a = -(L.rot || 0)*Math.PI/180; const px = dx - L.x, py = dy - L.y;
+    const lx = (px*Math.cos(a) - py*Math.sin(a))/s, ly = (px*Math.sin(a) + py*Math.cos(a))/s - b.oy;
+    if (Math.abs(lx) <= b.w/2 + 6 && Math.abs(ly) <= b.h/2 + 6) return i; }
+  return -1;
+}
+let drag = null, guide = false;
+cv.addEventListener('pointerdown', e => {
+  if (!P) return; const p = screenToDesign(e); const tol = 12/(VIEW.gs*p.k)*VIEW.dpr;
+  if (paEdit && P.garment === 'custom') {
+    const pa = paOf(P.side); const bx = pa.x + pa.w, by = pa.y + pa.w*1.2;
+    const mode = Math.hypot(p.gx - bx, p.gy - by) < 16/VIEW.gs*VIEW.dpr ? 'pasize' : (p.gx > pa.x && p.gx < bx && p.gy > pa.y && p.gy < by ? 'pamove' : null);
+    if (mode) { drag = { mode, gx: p.gx, gy: p.gy, start: clone(pa) }; cv.setPointerCapture(e.pointerId); }
+    return;
+  }
+  const L = layers()[sel];
+  if (L && !L.locked) {
+    const c = corners(L), rh = rotHandle(L);
+    if (Math.hypot(p.dx - rh[0], p.dy - rh[1]) < tol*1.4) { drag = { mode:'rot', start: clone(L), a0: Math.atan2(p.dy - L.y, p.dx - L.x) }; cv.setPointerCapture(e.pointerId); return; }
+    if (c.some(q => Math.hypot(p.dx - q[0], p.dy - q[1]) < tol*1.4)) { drag = { mode:'scale', start: clone(L), d0: Math.hypot(p.dx - L.x, p.dy - L.y) }; cv.setPointerCapture(e.pointerId); return; }
+  }
+  const i = hitLayer(p.dx, p.dy);
+  if (i !== sel) { sel = i; renderProps(); renderLayerList(); }
+  if (i >= 0 && !layers()[i].locked) { drag = { mode:'move', start: clone(layers()[i]), dx: p.dx, dy: p.dy }; cv.setPointerCapture(e.pointerId); }
+  draw();
+});
+cv.addEventListener('pointermove', e => {
+  if (!drag) return; const p = screenToDesign(e);
+  if (drag.mode === 'pamove' || drag.mode === 'pasize') { const pa = P.custom[P.side].pa;
+    if (drag.mode === 'pamove') { pa.x = drag.start.x + p.gx - drag.gx; pa.y = drag.start.y + p.gy - drag.gy; } else pa.w = clamp(drag.start.w + (p.gx - drag.gx), 60, 1000);
+    draw(); return; }
+  const L = layers()[sel]; if (!L) return;
+  if (drag.mode === 'move') { L.x = drag.start.x + p.dx - drag.dx; L.y = drag.start.y + p.dy - drag.dy; guide = Math.abs(L.x - 500) < 10; if (guide) L.x = 500; }
+  else if (drag.mode === 'scale') { L.s = clamp(drag.start.s*Math.hypot(p.dx - L.x, p.dy - L.y)/Math.max(1, drag.d0), 0.05, 20); }
+  else if (drag.mode === 'rot') { let r = drag.start.rot + (Math.atan2(p.dy - L.y, p.dx - L.x) - drag.a0)*180/Math.PI; r = ((r + 540) % 360) - 180; for (const s of [0, 90, -90, 180, -180]) if (Math.abs(r - s) < 4) r = s; L.rot = Math.round(r*10)/10; }
+  draw(); syncProps();
+});
+const endDrag = () => { if (drag) { drag = null; guide = false; push(); draw(); } };
+cv.addEventListener('pointerup', endDrag); cv.addEventListener('pointercancel', endDrag);
+cv.addEventListener('dblclick', () => { const L = layers()[sel]; if (L && L.type === 'text') { const t = $('#apText'); if (t) { t.focus(); t.select(); } } });
+new ResizeObserver(() => draw()).observe($('#apWrap'));
+
+/* ---------- history and saving ---------- */
+let saveT = null;
+function push() {
+  const s = JSON.stringify(P); if (hist[hIdx] === s) return;
+  hist = hist.slice(0, hIdx + 1); hist.push(s); if (hist.length > 80) hist.shift(); hIdx = hist.length - 1;
+  clearTimeout(saveT); saveT = setTimeout(save, 500); syncUndo(); renderLayerList();
+}
+function save() {
+  if (!store.set('negative.apparel.v1', P)) toast('Couldn\'t save the design in this browser: it may be out of space.', 5000);
+  const used = new Set(); for (const sd of ['front','back']) { for (const L of P.sides[sd].layers) if (L.img) used.add(L.img); if (P.custom[sd]) used.add(P.custom[sd].img); }
+  for (const k of Object.keys(images)) if (!used.has(k)) delete images[k];
+  if (!store.set('negative.apparel.imgs', images)) toast('Your images are too large to keep for next time in this browser. Export before closing.', 6000);
+}
+function syncUndo() { $('#apUndo').disabled = hIdx <= 0; $('#apRedo').disabled = hIdx >= hist.length - 1; }
+function undo(dir) { const i = hIdx + dir; if (i < 0 || i >= hist.length) return; hIdx = i; P = JSON.parse(hist[i]); if (sel >= layers().length) sel = -1; refreshAll(); syncUndo(); clearTimeout(saveT); saveT = setTimeout(save, 500); }
+
+/* ---------- panels ---------- */
+function refreshAll() { renderGarmentPanel(); renderLayerList(); renderProps(); draw(); }
+function garmentIcon(type) {
+  const G = GARMENTS[type]; return `<svg width="54" height="54" viewBox="0 0 1000 1000" aria-hidden="true">${G.hood ? '<path d="M 300 200 Q 270 40 500 22 Q 730 40 700 200 Q 600 130 500 128 Q 400 130 300 200 Z" fill="currentColor" opacity=".55"/>' : ''}<path d="${G.body(G.n)}" fill="currentColor"/></svg>`;
+}
+function renderGarmentPanel() {
+  const box = $('#apGarment'); box.innerHTML = '';
+  const tiles = document.createElement('div'); tiles.className = 'gtiles';
+  for (const k of Object.keys(GARMENTS)) { const b = document.createElement('button'); b.className = 'gtile'; b.setAttribute('aria-pressed', String(P.garment === k)); b.innerHTML = garmentIcon(k) + `<span>${GARMENTS[k].name}</span>`; b.onclick = () => { P.garment = k; paEdit = false; push(); refreshAll(); }; tiles.appendChild(b); }
+  const cb = document.createElement('button'); cb.className = 'gtile'; cb.setAttribute('aria-pressed', String(P.garment === 'custom'));
+  cb.innerHTML = '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 9v6M9 12h6"/></svg><span>Your own blank</span>';
+  cb.onclick = () => { if (P.custom[P.side]) { P.garment = 'custom'; push(); refreshAll(); } else $('#apBlankIn').click(); };
+  tiles.appendChild(cb); box.appendChild(tiles);
+  const sd = document.createElement('div'); sd.className = 'seg'; sd.style.marginTop = '10px';
+  sd.innerHTML = `<button aria-pressed="${P.side === 'front'}">Front</button><button aria-pressed="${P.side === 'back'}">Back</button>`;
+  sd.children[0].onclick = () => { P.side = 'front'; sel = -1; paEdit = false; push(); refreshAll(); }; sd.children[1].onclick = () => { P.side = 'back'; sel = -1; paEdit = false; push(); refreshAll(); };
+  box.appendChild(sd);
+  if (P.garment === 'custom') {
+    const c = P.custom[P.side];
+    const w = document.createElement('div'); w.className = 'row'; w.style.margin = '6px 0';
+    w.innerHTML = `<button class="btn small" aria-pressed="${paEdit}">${paEdit ? 'Done placing' : 'Set print area'}</button><button class="btn small">Replace photo</button><label class="chk" style="margin:0"><input type="checkbox" ${c && c.blend ? 'checked' : ''}> Blend with fabric</label>`;
+    w.children[0].onclick = () => { paEdit = !paEdit; renderGarmentPanel(); draw(); };
+    w.children[1].onclick = () => $('#apBlankIn').click();
+    w.querySelector('input').onchange = e => { if (P.custom[P.side]) { P.custom[P.side].blend = e.target.checked; push(); draw(); } };
+    box.appendChild(w);
+    if (!c) { const p = document.createElement('p'); p.className = 'note'; p.textContent = `No ${P.side} photo yet. Click Replace photo to add one.`; box.appendChild(p); }
+    else { const p = document.createElement('p'); p.className = 'note'; p.textContent = 'Use Set print area, then drag the box onto the chest and drag its corner to size it. Blend with fabric suits light garments.'; box.appendChild(p); }
+  } else {
+    const t = document.createElement('div'); t.className = 'sub'; t.textContent = 'Colour'; box.appendChild(t);
+    const sw = document.createElement('div'); sw.className = 'swatches';
+    for (const [hex, name] of COLOURS) { const b = document.createElement('button'); b.className = 'sw'; b.style.background = hex; b.title = name; b.setAttribute('aria-label', name); b.setAttribute('aria-pressed', String(P.color.toLowerCase() === hex)); b.onclick = () => { P.color = hex; push(); refreshAll(); }; sw.appendChild(b); }
+    const cu = document.createElement('input'); cu.type = 'color'; cu.value = P.color; cu.title = 'Custom colour'; cu.className = 'sw'; cu.style.cssText = 'padding:0;overflow:hidden';
+    cu.oninput = () => { P.color = cu.value; draw(); }; cu.onchange = () => { push(); renderGarmentPanel(); }; sw.appendChild(cu);
+    box.appendChild(sw);
+  }
+  const pa = document.createElement('label'); pa.className = 'chk'; pa.innerHTML = `<input type="checkbox" ${P.showPA ? 'checked' : ''}> Show print area`;
+  pa.querySelector('input').onchange = e => { P.showPA = e.target.checked; push(); draw(); }; box.appendChild(pa);
+}
+function renderTemplates() {
+  const g = $('#apTemplates'); g.innerHTML = '';
+  TEMPLATES.forEach(t => {
+    const b = document.createElement('button'); b.className = 'tpl'; b.innerHTML = `<canvas width="200" height="240"></canvas><span></span>`; b.querySelector('span').textContent = t.name + (t.side === 'back' ? ' ' : '');
+    const c = b.querySelector('canvas'), x = c.getContext('2d'); const paint = () => { x.fillStyle = t.shirt; x.fillRect(0, 0, 200, 240); x.save(); x.scale(0.2, 0.2); renderLayers(x, t.layers()); x.restore(); };
+    paint(); document.fonts && document.fonts.ready.then(paint);
+    b.onclick = () => applyTemplate(t); g.appendChild(b);
+  });
+}
+async function applyTemplate(t) {
+  const ls = t.layers();
+  await Promise.all([...new Set(ls.filter(L => L.type === 'text').map(L => `${L.italic ? 'italic ' : ''}${L.weight} 40px "${L.font}"`))].map(f => document.fonts.load(f).catch(() => {})));
+  if (t.side) P.side = t.side;
+  P.sides[P.side].layers = ls; if (P.garment !== 'custom') P.color = t.shirt; sel = -1; push(); refreshAll();
+  toast(`Applied ${t.name}. Click any text to edit it. Undo brings back your previous design.`, 3500);
+}
+const layerLabel = L => L.type === 'text' ? (L.text || 'Text').split('\n').join(' ').slice(0, 28) : L.type === 'image' ? (L.name || 'Image') : (SHAPES.find(s => s[0] === L.shape) || [0, 'Shape'])[1];
+function renderLayerList() {
+  const box = $('#apLayers'); if (!box) return; box.innerHTML = '';
+  const ls = layers();
+  if (!ls.length) { box.innerHTML = '<div class="pempty" style="padding:6px 4px">No layers yet. Pick a template or add text, a shape or an image.</div>'; return; }
+  for (let i = ls.length - 1; i >= 0; i--) { const L = ls[i];
+    const el = document.createElement('div'); el.className = 'layer' + (i === sel ? ' sel' : '') + (L.visible ? '' : ' off');
+    el.innerHTML = `<button class="leye" title="${L.visible ? 'Hide' : 'Show'}">${svg(L.visible ? 'eye' : 'eyeOff', 16)}</button><span class="licon" style="font:600 13px/1 ${L.type === 'text' ? `'${L.font}'` : 'inherit'}">${L.type === 'text' ? 'T' : L.type === 'image' ? svg('photo', 15) : svg('fx', 15)}</span><button class="lname"><b></b><small></small></button>
+      <button class="ldel" style="opacity:1" title="Bring forward">${'\u2191'}</button><button class="ldel" style="opacity:1" title="Send backward">${'\u2193'}</button><button class="ldel" style="opacity:1" title="${L.locked ? 'Unlock' : 'Lock'}">${L.locked ? '\u{1F512}' : '\u{1F513}'}</button>`;
+    el.querySelector('b').textContent = layerLabel(L); el.querySelector('small').textContent = L.type === 'text' ? L.font : L.type;
+    const bs = el.querySelectorAll('button');
+    bs[0].onclick = () => { L.visible = !L.visible; push(); draw(); };
+    bs[1].onclick = () => { sel = i; renderProps(); renderLayerList(); draw(); };
+    bs[2].onclick = () => { if (i < ls.length - 1) { [ls[i], ls[i+1]] = [ls[i+1], ls[i]]; if (sel === i) sel = i + 1; else if (sel === i + 1) sel = i; push(); renderProps(); draw(); } };
+    bs[3].onclick = () => { if (i > 0) { [ls[i], ls[i-1]] = [ls[i-1], ls[i]]; if (sel === i) sel = i - 1; else if (sel === i - 1) sel = i; push(); renderProps(); draw(); } };
+    bs[4].onclick = () => { L.locked = !L.locked; push(); draw(); };
+    box.appendChild(el); }
+}
+/* properties of the selected layer */
+let propSync = [];
+function prow(box, label, el) { const r = document.createElement('div'); r.className = 'prow'; const l = document.createElement('label'); l.textContent = label; r.append(l, el); box.appendChild(r); return r; }
+function rng(L, key, min, max, step, fmt, onSet) {
+  const w = document.createElement('div'); w.className = 'prng'; w.innerHTML = `<input type="range" min="${min}" max="${max}" step="${step}"><span></span>`;
+  const r = w.children[0], o = w.children[1];
+  const sync = () => { r.value = L[key]; o.textContent = fmt ? fmt(L[key]) : String(L[key]); };
+  r.oninput = () => { L[key] = +r.value; onSet && onSet(); sync(); draw(); }; r.onchange = () => push();
+  propSync.push(sync); sync(); return w;
+}
+function colourIn(L, key) { const c = document.createElement('input'); c.type = 'color'; c.value = L[key]; c.className = 'pcol'; c.oninput = () => { L[key] = c.value; draw(); }; c.onchange = () => { push(); renderLayerList(); }; return c; }
+function toggles(items) { const s = document.createElement('div'); s.className = 'seg'; s.style.margin = '0';
+  s.innerHTML = items.map(([l, on]) => `<button aria-pressed="${on()}">${l}</button>`).join('');
+  items.forEach(([, on, fn], i) => s.children[i].onclick = () => { fn(); s.children[i].setAttribute('aria-pressed', String(on())); draw(); push(); renderLayerList(); }); return s; }
+function syncProps() { for (const f of propSync) f(); }
+function renderProps() {
+  const box = $('#apProps'); box.innerHTML = ''; propSync = [];
+  const L = layers()[sel];
+  if (!L) { box.innerHTML = '<p class="note" style="margin:4px 0">Select a layer on the shirt to edit it. Drag to move, corner handles to resize, round handle to rotate.</p>'; return; }
+  if (L.type === 'text') {
+    const ta = document.createElement('textarea'); ta.id = 'apText'; ta.rows = Math.min(4, (L.text.match(/\n/g) || []).length + 1); ta.value = L.text; ta.className = 'ptext';
+    ta.oninput = () => { L.text = ta.value; draw(); renderLayerList(); }; ta.onchange = () => push(); box.appendChild(ta);
+    const fs = document.createElement('select'); fs.className = 'psel'; fs.innerHTML = FONTS.map(f => `<option style="font-family:'${f}'" ${f === L.font ? 'selected' : ''}>${f}</option>`).join('');
+    fs.onchange = async () => { L.font = fs.value; L.weight = FONT_W[L.font] || 400; await document.fonts.load(fontStr(L)).catch(() => {}); push(); draw(); renderLayerList(); };
+    prow(box, 'Font', fs);
+    prow(box, 'Size', rng(L, 'size', 10, 400, 1));
+    prow(box, 'Colour', colourIn(L, 'color'));
+    prow(box, 'Style', toggles([['B', () => (L.weight || 400) >= 700, () => { L.weight = (L.weight || 400) >= 700 ? (FONT_W[L.font] && FONT_W[L.font] < 700 ? FONT_W[L.font] : 400) : 800; }], ['I', () => L.italic, () => { L.italic = !L.italic; }], ['AA', () => L.upper, () => { L.upper = !L.upper; }]]));
+    prow(box, 'Align', toggles([['Left', () => L.align === 'left', () => { L.align = 'left'; }], ['Centre', () => L.align === 'center', () => { L.align = 'center'; }], ['Right', () => L.align === 'right', () => { L.align = 'right'; }]]));
+    prow(box, 'Spacing', rng(L, 'spacing', -100, 600, 5));
+    prow(box, 'Line height', rng(L, 'lh', 0.6, 2, 0.01, v => (+v).toFixed(2)));
+    prow(box, 'Curve', rng(L, 'arc', -300, 300, 1, v => v + '°'));
+    prow(box, 'Outline', rng(L, 'strokeW', 0, 30, 0.5));
+    prow(box, 'Outline colour', colourIn(L, 'strokeColor'));
+    const fo = document.createElement('label'); fo.className = 'chk'; fo.innerHTML = `<input type="checkbox" ${L.fill === false ? 'checked' : ''}> Outline only (hollow letters)`;
+    fo.querySelector('input').onchange = e => { L.fill = !e.target.checked; if (!L.fill && !L.strokeW) L.strokeW = 4; syncProps(); push(); draw(); }; box.appendChild(fo);
+  } else if (L.type === 'shape') {
+    const ss = document.createElement('select'); ss.className = 'psel'; ss.innerHTML = SHAPES.map(([k, n]) => `<option value="${k}" ${k === L.shape ? 'selected' : ''}>${n}</option>`).join('');
+    ss.onchange = () => { L.shape = ss.value; push(); draw(); renderLayerList(); }; prow(box, 'Shape', ss);
+    prow(box, 'Colour', colourIn(L, 'color'));
+    prow(box, 'Width', rng(L, 'w', 4, 1000, 1)); prow(box, 'Height', rng(L, 'h', 2, 1200, 1));
+    if (['rect','circle','star5','badge'].includes(L.shape)) { const fo = document.createElement('label'); fo.className = 'chk'; fo.innerHTML = `<input type="checkbox" ${L.fill === false ? 'checked' : ''}> Outline only`;
+      fo.querySelector('input').onchange = e => { L.fill = !e.target.checked; push(); draw(); }; box.appendChild(fo); }
+    if (['rect','circle','star5','badge','ring','orbit','flag'].includes(L.shape)) prow(box, 'Line width', rng(L, 'strokeW', 1, 40, 0.5));
+  } else if (L.type === 'image') {
+    prow(box, 'Remove white', rng(L, 'knock', 0, 100, 1, v => v ? v + '%' : 'Off', () => {}));
+    const note = document.createElement('p'); note.className = 'note'; note.textContent = 'Remove white makes a white background transparent, useful for logos scanned or saved on white.'; box.appendChild(note);
+  }
+  prow(box, 'Rotation', rng(L, 'rot', -180, 180, 0.5, v => v + '°'));
+  prow(box, 'Opacity', rng(L, 'opacity', 0.05, 1, 0.01, v => Math.round(v*100) + '%'));
+  const act = document.createElement('div'); act.className = 'row'; act.style.marginTop = '8px';
+  act.innerHTML = '<button class="btn small">Centre</button><button class="btn small">Flip</button><button class="btn small">Duplicate</button><span style="flex:1"></span><button class="btn small">Delete</button>';
+  const bs = act.querySelectorAll('button');
+  bs[0].onclick = () => { L.x = 500; push(); draw(); };
+  bs[1].onclick = () => { L.flipX = !L.flipX; push(); draw(); };
+  bs[2].onclick = () => { const c = clone(L); c.id = uid(); c.x += 30; c.y += 30; layers().splice(sel + 1, 0, c); sel++; push(); renderProps(); draw(); };
+  bs[3].onclick = () => { layers().splice(sel, 1); sel = -1; push(); renderProps(); draw(); };
+  box.appendChild(act);
+}
+
+/* ---------- adding things ---------- */
+function addLayer(L) { layers().push(L); sel = layers().length - 1; push(); renderProps(); draw(); }
+const lightInk = () => P.garment === 'custom' ? '#141414' : (lumHex(P.color) < 0.45 ? '#ffffff' : '#141414');
+$('#apAddText').onclick = () => { addLayer(T({ text: 'YOUR TEXT', color: lightInk(), y: 520 })); setTimeout(() => { const t = $('#apText'); if (t) { t.focus(); t.select(); } }, 30); };
+$('#apAddShape').onchange = e => { const v = e.target.value; e.target.value = ''; if (!v) return; addLayer(S({ shape: v, color: lightInk(), w: ['line'].includes(v) ? 400 : ['barcode','badge'].includes(v) ? 260 : v === 'orbit' ? 600 : 160, h: v === 'line' ? 5 : v === 'barcode' ? 64 : v === 'badge' ? 80 : v === 'orbit' ? 260 : 160, fill: v === 'ring' ? false : true })); };
+function readImage(file, maxSide = 2800) {
+  return new Promise((res, rej) => { const im = new Image(); const url = URL.createObjectURL(file);
+    im.onload = () => { const s = Math.min(1, maxSide/Math.max(im.naturalWidth, im.naturalHeight)); const c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth*s); c.height = Math.round(im.naturalHeight*s);
+      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(url); res({ src: c.toDataURL(/png$/i.test(file.type) || /\.png$/i.test(file.name) ? 'image/png' : 'image/jpeg', 0.92), w: c.width, h: c.height }); };
+    im.onerror = () => rej(new Error('that image could not be read')); im.src = url; });
+}
+async function addImageFile(file) {
+  try { const r = await readImage(file); const id = uid(); images[id] = r.src; const s = Math.min(700/r.w, 800/r.h);
+    addLayer({ id: uid(), type:'image', img:id, name: file.name.replace(/\.[^.]+$/, '').slice(0, 30), w: r.w*s, h: r.h*s, x:500, y:560, rot:0, s:1, opacity:1, knock:0, visible:true, locked:false });
+  } catch (e) { toast(`Couldn't add ${file.name}: ${e.message}.`); }
+}
+$('#apAddImage').onclick = () => $('#apImgIn').click();
+$('#apImgIn').addEventListener('change', e => { const f = [...e.target.files]; e.target.value = ''; f.forEach(addImageFile); });
+$('#apBlankIn').addEventListener('change', async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  try { const r = await readImage(f, 2400); const id = uid(); images[id] = r.src; P.custom[P.side] = { img: id, pa: (P.custom[P.side] && P.custom[P.side].pa) || { x:330, y:250, w:340 }, blend: true }; P.garment = 'custom'; paEdit = true; push(); refreshAll();
+    toast('Drag the orange box onto the chest and size it with its corner, then click Done placing.', 5000); } catch (err) { toast(`Couldn't use that photo: ${err.message}.`); } });
+$('#apFromPhoto').onclick = async () => {
+  if (!IMG) { toast('Open and edit a photo in Photo mode first.'); return; }
+  busy(true, 'Rendering your edited photo');
+  try { const bl = await exportImage('jpg', 0.92, 2048, () => {}); const src = await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(bl); });
+    const im = new Image(); await new Promise(r => { im.onload = r; im.src = src; }); const id = uid(); images[id] = src; const s = Math.min(800/im.width, 900/im.height);
+    addLayer({ id: uid(), type:'image', img:id, name: IMG.name.replace(/\.[^.]+$/, ''), w: im.width*s, h: im.height*s, x:500, y:560, rot:0, s:1, opacity:1, knock:0, visible:true, locked:false });
+  } catch (e) { toast(`Couldn't bring in the photo: ${e.message}`); } finally { busy(false); }
+};
+$('#apUndo').onclick = () => undo(-1); $('#apRedo').onclick = () => undo(1);
+$('#apNew').onclick = () => { P.sides[P.side].layers = []; sel = -1; push(); refreshAll(); toast('Cleared this side. Undo brings it back.'); };
+
+/* ---------- export ---------- */
+const dlg = $('#apExportDlg');
+$('#apExport').onclick = () => { $('#apExName').value = 'design-' + P.side; $('#apExProg').textContent = ''; $('#apExGo').disabled = false; syncExp(); dlg.showModal(); };
+function syncExp() { const k = dlg.querySelector('input[name=apk]:checked').value; $('#apPrintOpts').style.display = k === 'print' ? 'block' : 'none'; $('#apMockOpts').style.display = k === 'mock' ? 'block' : 'none'; }
+dlg.querySelectorAll('input[name=apk]').forEach(r => r.addEventListener('change', syncExp));
+$('#apExCancel').onclick = e => { e.preventDefault(); dlg.close(); };
+$('#apExportForm').addEventListener('submit', async e => {
+  e.preventDefault(); if (e.submitter && e.submitter.value === 'cancel') { dlg.close(); return; }
+  $('#apExGo').disabled = true; const kind = dlg.querySelector('input[name=apk]:checked').value; const both = $('#apBoth').checked; const base = ($('#apExName').value.trim() || 'design').replace(/[\\/:*?"<>|]/g, '');
+  try {
+    await document.fonts.ready;
+    const sides = both ? ['front', 'back'] : [P.side]; let n = 0;
+    for (const side of sides) {
+      if (both && !P.sides[side].layers.length) continue;
+      await waitImages(side);
+      let blob, name;
+      if (kind === 'print') {
+        const W = +$('#apPrintSize').value, H = Math.round(W*1.2); $('#apExProg').textContent = `Rendering ${side} print file ${W} × ${H}`;
+        const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'); x.scale(W/1000, W/1000); renderLayers(x, P.sides[side].layers);
+        blob = await new Promise(r => c.toBlob(r, 'image/png')); name = `${base}${both ? '-' + side : ''}-print-${W}x${H}.png`;
+      } else {
+        const bg = $('#apMockBg').value; const S2 = 2000; const c = document.createElement('canvas'); c.width = S2; c.height = S2; const x = c.getContext('2d');
+        if (bg !== 'none') { x.fillStyle = bg; x.fillRect(0, 0, S2, S2); } x.translate(S2*0.03, S2*0.03); x.scale(S2*0.94/1000, S2*0.94/1000);
+        const keep = P.side; P.side = side; drawGarment(x, side); P.side = keep;
+        const png = bg === 'none'; blob = await new Promise(r => c.toBlob(r, png ? 'image/png' : 'image/jpeg', 0.93)); name = `${base}${both ? '-' + side : ''}-mockup.${png ? 'png' : 'jpg'}`;
+      }
+      $('#apExProg').textContent = 'Saving'; const how = await saveFile(name, blob); if (how === 'declined') break; n++;
+    }
+    dlg.close(); toast(n ? `Exported ${n} file${n === 1 ? '' : 's'}.` : 'Nothing exported: the other side is empty.');
+  } catch (err) { console.error(err); $('#apExProg').textContent = `Export failed: ${err.message || err}`; $('#apExGo').disabled = false; }
+});
+function waitImages(side) { const ls = P.sides[side].layers.filter(L => L.type === 'image'); if (P.garment === 'custom' && P.custom[side]) ls.push({ img: P.custom[side].img });
+  return Promise.all(ls.map(L => new Promise(r => { const tick = () => imageFor(L) ? r() : setTimeout(tick, 50); tick(); }))); }
+
+/* ---------- keys, drop, mode ---------- */
+document.addEventListener('keydown', e => {
+  if ($('#app').dataset.mode !== 'apparel') return;
+  const tag = (e.target.tagName || '').toLowerCase(); const typing = (tag === 'input' && e.target.type !== 'range' && e.target.type !== 'checkbox') || tag === 'textarea' || tag === 'select';
+  if (typing) return;
+  e.stopPropagation();
+  const mod = e.ctrlKey || e.metaKey; const L = layers()[sel];
+  if (mod && e.key.toLowerCase() === 'z') { e.preventDefault(); undo(e.shiftKey ? 1 : -1); return; }
+  if (mod && e.key.toLowerCase() === 'y') { e.preventDefault(); undo(1); return; }
+  if (mod && e.key.toLowerCase() === 'd' && L) { e.preventDefault(); const c = clone(L); c.id = uid(); c.x += 30; c.y += 30; layers().splice(sel + 1, 0, c); sel++; push(); renderProps(); draw(); return; }
+  if (mod && e.key.toLowerCase() === 'e') { e.preventDefault(); $('#apExport').click(); return; }
+  if (!L || L.locked) return;
+  const step = e.shiftKey ? 10 : 1;
+  if (e.key === 'ArrowLeft') L.x -= step; else if (e.key === 'ArrowRight') L.x += step; else if (e.key === 'ArrowUp') L.y -= step; else if (e.key === 'ArrowDown') L.y += step;
+  else if (e.key === 'Delete' || e.key === 'Backspace') { layers().splice(sel, 1); sel = -1; push(); renderProps(); draw(); return; }
+  else if (e.key === 'Escape') { sel = -1; renderProps(); renderLayerList(); draw(); return; }
+  else return;
+  e.preventDefault(); draw(); clearTimeout(saveT); saveT = setTimeout(push, 400);
+}, true);
+function setMode(m) {
+  $('#app').dataset.mode = m; store.set('negative.mode', m);
+  document.querySelectorAll('#modeSeg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === m)));
+  if (m === 'apparel') { if (IMG) setTool('hand'); if (!P) init(); requestAnimationFrame(draw); }
+  else requestRender();
+}
+function init() {
+  P = store.get('negative.apparel.v1', null) || blankProject();
+  if (!P.sides || !P.custom) P = blankProject();
+  hist = [JSON.stringify(P)]; hIdx = 0; syncUndo();
+  $('#apAddShape').innerHTML = '<option value="">Add shape</option>' + SHAPES.map(([k, n]) => `<option value="${k}">${n}</option>`).join('');
+  renderTemplates(); refreshAll();
+  Promise.all(FONTS.map(f => document.fonts.load(`${FONT_W[f] || 400} 40px "${f}"`).catch(() => {}))).then(() => { draw(); renderTemplates(); renderProps(); });
+}
+$('#modeSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setMode(b.dataset.v); });
+$('#apLeftTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+  document.querySelectorAll('#apLeftTabs button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  $('#apPaneTpl').style.display = b.dataset.v === 'tpl' ? 'block' : 'none'; $('#apPaneGar').style.display = b.dataset.v === 'gar' ? 'block' : 'none'; });
+function drop(files) { files.filter(f => /^image\//.test(f.type) || /\.(png|jpe?g|webp|svg)$/i.test(f.name)).forEach(addImageFile); }
+if (store.get('negative.mode', 'photo') === 'apparel') setTimeout(() => setMode('apparel'), 0);
+return { setMode, drop, get project() { return P; }, applyTemplate: i => applyTemplate(TEMPLATES[i]), select: i => { sel = i; renderProps(); draw(); }, draw, TEMPLATES };
+})();
+
 /* ================= boot ================= */
 buildRail(); buildPanels(); refreshUI(); renderPresets();
 if (!glOK) {
@@ -2948,7 +3621,7 @@ if (!glOK) {
   $('#btnOpen2').style.display = 'none';
 } else requestRender();
 canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); toast('The graphics context was lost. Reload the page and reopen your photo; your edit is saved.', 9000); });
-window.__neg = { openPhoto, importPresets, get params() { return params; }, set params(v) { params = v; refreshUI(); requestRender(); }, exportImage, render, applyPreset, get presets() { return presets; }, view, setCrop, setZoom, refitCrop, commit, selectLook, addMask, setMasks, setHeal, addHealAt, setTool, renderLayers, LOOKS, get img() { return IMG; } };
+window.__neg = { openPhoto, importPresets, get params() { return params; }, set params(v) { params = v; refreshUI(); requestRender(); }, exportImage, render, applyPreset, get presets() { return presets; }, view, setCrop, setZoom, refitCrop, commit, selectLook, addMask, setMasks, setHeal, addHealAt, setTool, renderLayers, AP, LOOKS, get img() { return IMG; } };
 })();
 </script>
 </body>
